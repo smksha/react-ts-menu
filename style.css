@@ -1,0 +1,79 @@
+/* ===== Mobile-first ===== */
+.menu-container {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  background-color: #f9f9f9;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.menu-card {
+  position: relative;
+  margin-bottom: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+  background-color: #fff;
+  border-radius: 4px;
+}
+
+.menu-card.active {
+  background-color: #e0f0ff;
+}
+
+.submenu {
+  display: flex; /* always display on mobile (active state via JS) */
+  flex-direction: column;
+  margin-top: 5px;
+  padding-left: 15px;
+}
+
+.submenu-item {
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.submenu-item:hover {
+  background-color: #e0e0e0;
+  color: #007bff;
+}
+
+/* ===== Desktop view ===== */
+@media (min-width: 768px) {
+  .menu-container {
+    flex-direction: row;
+    width: 100%;
+    padding: 0;
+    background-color: #f9f9f9;
+  }
+
+  .menu-card {
+    margin-bottom: 0;
+    margin-right: 10px;
+    padding: 10px 20px;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0;
+    padding-left: 0;
+    display: none; /* hidden by default */
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    min-width: 150px;
+    z-index: 10;
+  }
+
+  .menu-card:hover .submenu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .submenu-item {
+    padding: 10px 15px;
+  }
+}
